@@ -32,3 +32,28 @@ jobs:
           context: .
           push: true
           tags: sakshi0813/clouddeploy-app:latest
+
+  deploy-to-ec2:
+    name: Deploy to AWS EC2
+    needs: build-and-push
+    runs-on: [self-hosted, linux, x64]
+
+    steps:
+      - name: Pull Latest Docker Image
+        run: docker pull sakshi0813/clouddeploy-app:latest
+
+      - name: Stop and Remove Old Container
+        run: docker rm -f clouddeploy-container || true
+
+      - name: Start Updated Container
+        run: |
+          docker run -d \
+            --name clouddeploy-container \
+            --restart unless-stopped \
+            -p 80:80 \
+            sakshi0813/clouddeploy-app:latest
+
+      - name: Verify Deployment
+        run: |
+          docker ps --filter name=clouddeploy-container
+          curl --fail http://localhost/
