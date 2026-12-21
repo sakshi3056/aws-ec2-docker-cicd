@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DevOps CI/CD deployment dashboard">
+    <title>CloudDeploy | DevOps Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">☁ CloudDeploy</div>
+        <span class="status"><span class="dot"></span> Deployment Platform</span>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <span class="tag">AWS + DOCKER + CI/CD</span>
+            <h1>Deploy Smarter.<br><span>Build Faster.</span></h1>
+            <p>A containerized web application designed to demonstrate automated deployment using GitHub Actions, Docker and AWS EC2.</p>
+            <a href="#architecture" class="btn">Explore Architecture ↓</a>
+        </section>
+
+        <section class="cards">
+            <article class="card">
+                <div class="icon">⚙️</div>
+                <h3>Continuous Integration</h3>
+                <p>GitHub Actions automates the application workflow whenever code is pushed.</p>
+            </article>
+            <article class="card">
+                <div class="icon">🐳</div>
+                <h3>Containerization</h3>
+                <p>Docker packages the application into a portable and consistent container.</p>
+            </article>
+            <article class="card">
+                <div class="icon">☁️</div>
+                <h3>Cloud Deployment</h3>
+                <p>AWS EC2 provides the infrastructure to host the running application.</p>
+            </article>
+        </section>
+
+        <section class="architecture" id="architecture">
+            <span class="tag">DEPLOYMENT FLOW</span>
+            <h2>How It Works</h2>
+            <div class="flow">
+                <div>GitHub</div><span>→</span>
+                <div>Actions</div><span>→</span>
+                <div>Docker</div><span>→</span>
+                <div>AWS EC2</div>
+            </div>
+            <p>Code push → Automated workflow → Container build → Cloud deployment</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>CloudDeploy | Built as a hands-on AWS DevOps project</p>
+    </footer>
+
+</body>
+</html>
